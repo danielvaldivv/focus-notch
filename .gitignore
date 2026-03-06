@@ -1,0 +1,40 @@
+# Xcode
+xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+*.xcuserstate
+DerivedData/
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+*.xccheckout
+*.moved-aside
+
+# Swift Package Manager
+.build/
+.swiftpm/
+# Package.resolved is intentionally tracked to lock dependency versions
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.Spotlight-V100
+.Trashes
+
+# Secrets / Signing
+*.p12
+*.mobileprovision
+ExportOptions.plist
+secrets.xcconfig
+
+# Build artifacts
+*.dmg
+*.pkg
+*.zip
+build/
+dist/
