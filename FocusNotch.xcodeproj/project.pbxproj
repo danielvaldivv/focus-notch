@@ -24,8 +24,8 @@
 
 /* Begin PBXFileReference section */
 		9DE6A96F2F5B70A3008ED21E /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Preferences.swift; sourceTree = "<group>"; };
-		9DE6A9712F5B70C1008ED21E /* UpdaterManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdaterManager.swift; sourceTree = "<group>"; };
-		9DE6A9732F5B70D0008ED21E /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		9DE6A9712F5B70C1008ED21E /* UpdaterManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Managers/UpdaterManager.swift; sourceTree = "<group>"; };
+		9DE6A9732F5B70D0008ED21E /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/SettingsView.swift; sourceTree = "<group>"; };
 		A10000020000000000000001 /* FocusNotchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusNotchApp.swift; sourceTree = "<group>"; };
 		A10000020000000000000002 /* FocusTask.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusTask.swift; sourceTree = "<group>"; };
 		A10000020000000000000003 /* TaskStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskStore.swift; sourceTree = "<group>"; };

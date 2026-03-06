@@ -128,7 +128,16 @@ class NotchWindowManager {
         }
     }
 
-    private func expand(on screen: NSScreen) {
+    func showWelcome() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak self] in
+            guard let self else { return }
+            self.expand(on: self.targetScreen)
+            // Closes naturally: when mouse leaves the expanded zone,
+            // handleMouseMoved() fires scheduleCollapse() → 0.4s → collapse()
+        }
+    }
+
+    func expand(on screen: NSScreen) {
         guard !isExpanded, let panel else { return }
         currentScreen = screen
         isExpanded = true
@@ -172,7 +181,7 @@ class NotchWindowManager {
         }
     }
 
-    private func collapse() {
+    func collapse() {
         guard isExpanded, let panel else { return }
         let activeScreen = currentScreen ?? targetScreen
         let triggerHeight = notchHeightFor(activeScreen)

@@ -5,6 +5,7 @@
 
 import AppKit
 import CoreGraphics
+import CoreText
 
 let width: CGFloat  = 1120   // 560 logical @2x
 let height: CGFloat = 680    // 340 logical @2x
@@ -94,6 +95,36 @@ for fs in featureStars {
     let s = fs.s
     ctx.fillEllipse(in: CGRect(x: fs.x * width - s/2, y: fs.y * height - s/2, width: s, height: s))
 }
+
+// ── Arrow between icons ───────────────────────────────────────────────────────
+// Icons at logical (140,170) and (420,170) → @2x (280,340) and (840,340) in CG coords (y from bottom)
+let arrowY: CGFloat = 340
+let arrowColor = CGColor(red: 1, green: 1, blue: 1, alpha: 0.28)
+ctx.setStrokeColor(arrowColor)
+ctx.setLineWidth(4)
+ctx.setLineCap(.round)
+ctx.move(to: CGPoint(x: 390, y: arrowY))
+ctx.addLine(to: CGPoint(x: 740, y: arrowY))
+ctx.strokePath()
+ctx.setFillColor(arrowColor)
+ctx.move(to: CGPoint(x: 768, y: arrowY))
+ctx.addLine(to: CGPoint(x: 738, y: arrowY + 14))
+ctx.addLine(to: CGPoint(x: 738, y: arrowY - 14))
+ctx.closePath()
+ctx.fillPath()
+
+// ── Instruction text ──────────────────────────────────────────────────────────
+let instrFont = CTFontCreateWithName("HelveticaNeue-Light" as CFString, 24, nil)
+let instrAttrs: [CFString: Any] = [
+    kCTFontAttributeName: instrFont,
+    kCTForegroundColorAttributeName: CGColor(red: 1, green: 1, blue: 1, alpha: 0.45),
+]
+let instrStr = CFAttributedStringCreate(nil, "After installing, open FocusNotch from Applications" as CFString, instrAttrs as CFDictionary)!
+let instrLine = CTLineCreateWithAttributedString(instrStr)
+var ascent: CGFloat = 0, descent: CGFloat = 0, leading: CGFloat = 0
+let instrWidth = CTLineGetTypographicBounds(instrLine, &ascent, &descent, &leading)
+ctx.textPosition = CGPoint(x: (width - instrWidth) / 2, y: 55)
+CTLineDraw(instrLine, ctx)
 
 // ── Save PNG ──────────────────────────────────────────────────────────────────
 let image = ctx.makeImage()!

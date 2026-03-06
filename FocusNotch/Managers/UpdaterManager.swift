@@ -2,20 +2,22 @@ import Sparkle
 
 @Observable
 final class UpdaterManager: NSObject {
-    private let controller: SPUStandardUpdaterController
+    private var controller: SPUStandardUpdaterController?
     private(set) var canCheckForUpdates = false
 
     override init() {
-        controller = SPUStandardUpdaterController(
-            startingUpdater: true,
+        super.init()
+        guard Bundle.main.bundleIdentifier != nil else { return }
+        let c = SPUStandardUpdaterController(
+            startingUpdater: false,
             updaterDelegate: nil,
             userDriverDelegate: nil
         )
-        super.init()
-        canCheckForUpdates = controller.updater.canCheckForUpdates
+        controller = c
+        canCheckForUpdates = c.updater.canCheckForUpdates
     }
 
     func checkForUpdates() {
-        controller.checkForUpdates(nil)
+        controller?.checkForUpdates(nil)
     }
 }

@@ -28,17 +28,11 @@ cp -R "$APP_PATH" "$EXPORT_DIR/"
 
 echo "→ Creating DMG…"
 rm -f "$DMG_PATH"
-create-dmg \
-  --volname "FocusNotch $VERSION" \
-  --window-pos 200 120 \
-  --window-size 560 340 \
-  --icon-size 128 \
-  --icon "FocusNotch.app" 140 170 \
-  --hide-extension "FocusNotch.app" \
-  --app-drop-link 420 170 \
-  --background "$BG" \
-  "$DMG_PATH" \
-  "$EXPORT_DIR/"
+~/Library/Python/3.9/bin/dmgbuild \
+  -s scripts/dmgbuild-settings.py \
+  -D app="$EXPORT_DIR/FocusNotch.app" \
+  "FocusNotch $VERSION" \
+  "$DMG_PATH"
 
 echo "✓ Done: $DMG_PATH"
 open "$(dirname "$DMG_PATH")"

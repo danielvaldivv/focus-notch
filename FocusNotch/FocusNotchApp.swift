@@ -1,4 +1,5 @@
 import SwiftUI
+import UserNotifications
 
 @main
 struct FocusNotchApp: App {
@@ -60,5 +61,28 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         let manager = NotchWindowManager()
         manager.setupPanel(store: store)
         self.windowManager = manager
+        windowManager?.showWelcome()
+        sendWelcomeNotificationIfNeeded()
+    }
+
+    private func sendWelcomeNotificationIfNeeded() {
+        let key = "hasLaunchedBefore"
+        guard !UserDefaults.standard.bool(forKey: key) else { return }
+        UserDefaults.standard.set(true, forKey: key)
+
+        let center = UNUserNotificationCenter.current()
+        center.requestAuthorization(options: [.alert, .sound]) { granted, _ in
+            guard granted else { return }
+            let content = UNMutableNotificationContent()
+            content.title = "FocusNotch is ready"
+            content.body = "Hover over the notch to get started"
+            content.sound = .default
+            let request = UNNotificationRequest(
+                identifier: "welcome",
+                content: content,
+                trigger: UNTimeIntervalNotificationTrigger(timeInterval: 3.0, repeats: false)
+            )
+            center.add(request)
+        }
     }
 }
